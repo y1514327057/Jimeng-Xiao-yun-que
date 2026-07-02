@@ -1,0 +1,11 @@
+{
+    "accounts": [
+        {
+            "id": "jimeng-01",
+            "email": "TroianCash0854@hotmail.com",
+            "passwordEnv": "JIMENG_01_PASSWORD",
+            "storageState": "auth/jimeng-01.json",
+            "enabled": true
+        }
+    ]
+}
