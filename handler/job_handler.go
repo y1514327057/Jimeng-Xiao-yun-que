@@ -29,6 +29,7 @@ func Health(c *gin.Context) {
 // 5. 失败后写入 error_message
 var aiVideoRepo = repository.NewAiVideo()
 
+// 视频生成模块
 func AiGenerateVideo(c *gin.Context) {
 	var req model.CreateJobRequest
 
@@ -45,7 +46,6 @@ func AiGenerateVideo(c *gin.Context) {
 		ID:          "job_" + strconv.FormatInt(now.UnixNano(), 10),
 		Provider:    req.Provider,
 		Mode:        req.Mode,
-		JimengImage: req.JimengImage,
 		JimengVideo: req.JimengVideo,
 		Status:      model.JobStatusPending,
 		CallbackURL: req.CallbackURL,
@@ -81,5 +81,18 @@ func ListJobs(c *gin.Context) {
 
 	c.JSON(http.StatusOK, gin.H{
 		"jobs": jobs,
+	})
+}
+
+func ClaimPendingWorker(c *gin.Context) {
+	job, ok := aiVideoRepo.ClaimPendingJob()
+	if !ok {
+		c.JSON(http.StatusOK, gin.H{
+			"job": nil,
+		})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{
+		"job": job,
 	})
 }

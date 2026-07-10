@@ -12,7 +12,6 @@ const (
 type GenerateMode string
 
 const (
-	ModeImage GenerateMode = "image"
 	ModeVideo GenerateMode = "video"
 )
 
@@ -29,7 +28,6 @@ type CreateJobRequest struct {
 	Provider Provider     `json:"provider" binding:"required"`
 	Mode     GenerateMode `json:"mode" binding:"required"`
 
-	JimengImage *JimengImageOptions `json:"jimeng_image,omitempty"`
 	JimengVideo *JimengVideoOptions `json:"jimeng_video,omitempty"`
 
 	CallbackURL string         `json:"callback_url,omitempty"`
@@ -41,7 +39,6 @@ type Job struct {
 	Provider Provider     `json:"provider"`
 	Mode     GenerateMode `json:"mode"`
 
-	JimengImage *JimengImageOptions `json:"jimeng_image,omitempty"`
 	JimengVideo *JimengVideoOptions `json:"jimeng_video,omitempty"`
 
 	Status JobStatus `json:"status"`

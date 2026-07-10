@@ -13,5 +13,7 @@ func ApiRouter() *gin.Engine {
 	r.POST("/jobs", handler.AiGenerateVideo)
 	r.GET("/jobs", handler.ListJobs)
 	r.GET("/jobs/:id", handler.GetJob)
+
+	r.POST("/worker/jobs/claim",handler.ClaimPendingWorker)
 	return r
 }

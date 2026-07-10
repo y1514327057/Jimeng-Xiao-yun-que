@@ -1,13 +1,12 @@
 //定义任务、账号、结果、状态
-export type JimengMode = "image" | "video";
 
 export type JimengTask = {
     jobId: string;
-    mode: JimengMode;
     prompt: string;
     model?: string;
     ratio?: string;
     resolution?: string;
+    durationSec?: number;
     referenceImages?: string[];
 };
 
@@ -44,18 +43,6 @@ export type JobStatus =
 export type ApiJob = {
     id: string;
     provider: Provider;
-    mode: JimengMode;
-    jimeng_image?: {
-        prompt: string;
-        reference_urls?: string[];
-        model?: string;
-        ratio?: string;
-        resolution?: string;
-        width?: number;
-        height?: number;
-        mention_elements?: string[];
-        auto_submit?: boolean;
-    };
     jimeng_video?: {
         prompt: string;
         reference_urls?: string[];

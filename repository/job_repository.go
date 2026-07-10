@@ -3,6 +3,7 @@ package repository
 import (
 	"pro1/model"
 	"sync"
+	"time"
 )
 
 type AiVideo struct {
@@ -40,4 +41,18 @@ func (a *AiVideo) ListJobs() []model.Job {
 	}
 
 	return jobs
+}
+
+func (a *AiVideo) ClaimPendingJob() (model.Job, bool) {
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	for id, job := range a.jobs {
+		if job.Status == model.JobStatusPending {
+			job.Status = model.JobStatusRunning
+			job.UpdatedAt = time.Now()
+			a.jobs[id] = job
+			return job, true
+		}
+	}
+	return model.Job{}, false
 }

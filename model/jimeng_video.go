@@ -36,14 +36,14 @@ const (
 type JimengVideoResolution string
 
 const (
-	JimengVideoResolution720P JimengVideoResolution = "720p"
+	JimengVideoResolution720P  JimengVideoResolution = "720p"
+	JimengVideoResolution1080P JimengVideoResolution = "1080p"
 )
 
 type JimengVideoOptions struct {
 	Prompt string `json:"prompt"`
 
 	ReferenceURLs []string                 `json:"reference_urls"`
-	ReferenceMode JimengVideoReferenceMode `json:"reference_mode"`
 
 	Model      JimengVideoModel       `json:"model"`
 	Ratio      JimengVideoAspectRatio `json:"ratio"`
@@ -52,7 +52,6 @@ type JimengVideoOptions struct {
 	DurationSec int `json:"duration_sec"`
 
 	MentionElements []string `json:"mention_elements"`
-	AutoSubmit      bool     `json:"auto_submit"`
 }
 
 func IsValidJimengVideoDuration(durationSec int) bool {

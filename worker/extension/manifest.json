@@ -1,0 +1,33 @@
+{
+    "manifest_version": 3,
+    "name": "Dreamina Video Worker",
+    "version": "0.1.0",
+    "description": "Dreamina video automation helper",
+    "permissions": [
+        "storage",
+        "tabs",
+        "activeTab",
+        "downloads"
+    ],
+    "host_permissions": [
+        "https://dreamina.capcut.com/*"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://dreamina.capcut.com/*"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "run_at": "document_idle"
+        }
+    ],
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "Dreamina Worker"
+    }
+}
