@@ -134,6 +134,7 @@ async function waitForNewReadyVideoUrl(beforeUrls, timeoutMs = 10 * 60 * 1000) {
 }
 
 async function runPromptTask(prompt) {
+    console.log("[Dreamina Worker] runPromptTask start:", prompt);
     const beforeUrls = new Set(
         getCapcutVideos().map((video) => video.currentSrc || video.src)
     );
@@ -157,3 +158,27 @@ async function runPromptTask(prompt) {
 
     return await waitForNewReadyVideoUrl(beforeUrls);
 }
+
+
+window.addEventListener("message", async (event) => {
+    if (event.source !== window) return;
+    if (event.data?.type !== "DREAMINA_RUN_PROMPT") return;
+    console.log("[Dreamina Worker] window message:", event.data);
+    try {
+        const result = await runPromptTask(event.data.prompt);
+
+        window.postMessage({
+            type: "DREAMINA_RUN_RESULT",
+            result,
+        }, "*");
+    } catch (error) {
+        window.postMessage({
+            type: "DREAMINA_RUN_RESULT",
+            result: {
+                ok: false,
+                status: "failed",
+                reason: String(error.message || error),
+            },
+        }, "*");
+    }
+});
